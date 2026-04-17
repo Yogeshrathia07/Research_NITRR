@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N tumor_training
+#PBS -q gpu
+#PBS -l select=1:ngpus=1
+#PBS -l walltime=03:00:00
+#PBS -o /home/yogesh.rathia/research/job_output.log
+#PBS -e /home/yogesh.rathia/research/job_error.log
+
+source /home/yogesh.rathia/research/tumor_env/bin/activate
+cd /home/yogesh.rathia/research
+
+export MPLBACKEND=Agg
+
+nvidia-smi
+python -c "import tensorflow as tf; print('GPU:', tf.config.list_physical_devices('GPU'))"
+
+python /home/yogesh.rathia/research/run_tumor_gpu.py 2>&1 | tee /home/yogesh.rathia/research/training_log.txt
+
+echo "TRAINING COMPLETE"

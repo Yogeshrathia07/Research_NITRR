@@ -1,0 +1,7 @@
+ENSEMBLE COMPARISON
+============================================================
+Ensemble: Avg                             0.8691
+Ensemble: Weighted (0.5, 0.5)             0.8691
+Ensemble: Voting                          0.8691
+EffNetB0 (alone)                          0.8551
+EffNetB3 (alone)                          0.8516

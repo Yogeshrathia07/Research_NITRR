@@ -1,0 +1,13 @@
+Best method: Ensemble: Avg
+Accuracy: 0.8691
+
+              precision    recall  f1-score   support
+
+      glioma       0.94      0.68      0.79       500
+  meningioma       0.81      0.85      0.83       515
+     notumor       0.85      0.97      0.91       505
+   pituitary       0.90      0.98      0.94       474
+
+    accuracy                           0.87      1994
+   macro avg       0.88      0.87      0.87      1994
+weighted avg       0.87      0.87      0.87      1994

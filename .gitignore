@@ -1,0 +1,17 @@
+# Virtual environment
+tumor_env/
+# Dataset
+data/
+# Python cache
+__pycache__/
+*.pyc
+# Jupyter checkpoints
+.ipynb_checkpoints/
+# PBS job logs
+*.log
+# Auto-generated scripts
+run_*_exec.py
+run_*_exec.txt
+# OS files
+.DS_Store
+*.swp

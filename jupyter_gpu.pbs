@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N jupyter_gpu
+#PBS -q gpu
+#PBS -l select=1:ngpus=1
+#PBS -l walltime=04:00:00
+#PBS -o /home/yogesh.rathia/research/jupyter_out.log
+#PBS -e /home/yogesh.rathia/research/jupyter_err.log
+
+source /home/yogesh.rathia/research/tumor_env/bin/activate
+cd /home/yogesh.rathia/research
+
+export MPLBACKEND=Agg
+
+echo "Running on node: $(hostname)"
+
+jupyter notebook --no-browser --port=8888 --ip=0.0.0.0 --NotebookApp.token='tumor123' --NotebookApp.password=''

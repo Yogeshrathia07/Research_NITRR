@@ -1,0 +1,30 @@
+#!/bin/bash
+#PBS -N phase2_ensemble
+#PBS -q gpu
+#PBS -l select=1:ngpus=1
+#PBS -l walltime=02:00:00
+#PBS -o /home/yogesh.rathia/research/logs_phase2/job_output.log
+#PBS -e /home/yogesh.rathia/research/logs_phase2/job_error.log
+
+mkdir -p /home/yogesh.rathia/research/logs_phase2
+mkdir -p /home/yogesh.rathia/research/models_phase2
+mkdir -p /home/yogesh.rathia/research/results_phase2
+
+source /home/yogesh.rathia/research/tumor_env/bin/activate
+cd /home/yogesh.rathia/research
+
+export MPLBACKEND=Agg
+
+echo "Running on node: $(hostname)"
+nvidia-smi
+python -c "import tensorflow as tf; print('GPU:', tf.config.list_physical_devices('GPU'))"
+
+# Convert notebook, then fix extension if needed
+jupyter nbconvert --to script NITRAIPUR_PHASE2.ipynb --output run_phase2_exec
+if [ -f run_phase2_exec.txt ]; then
+    mv run_phase2_exec.txt run_phase2_exec.py
+fi
+
+python /home/yogesh.rathia/research/run_phase2_exec.py 2>&1 | tee /home/yogesh.rathia/research/logs_phase2/training_log.txt
+
+echo "PHASE 2 COMPLETE"
